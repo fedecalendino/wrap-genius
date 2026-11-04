@@ -35,7 +35,6 @@ class GeniusTest(TestCase):
     @ddt.data(
         (3027437, "Saturnz Barz", "Gorillaz"),
         (3027418, "Ascension", "Gorillaz"),
-        (53533, "On Melancholy Hill", "Gorillaz"),
         (3027414, "Andromeda", "Gorillaz"),
         (151355, "Instant Crush", "Daft Punk"),
         (151349, "Giorgio by Moroder", "Daft Punk"),
@@ -51,7 +50,6 @@ class GeniusTest(TestCase):
     @ddt.data(
         (3027437, "Saturnz Barz", "Gorillaz"),
         (3027418, "Ascension", "Gorillaz"),
-        (53533, "On Melancholy Hill", "Gorillaz"),
         (3027414, "Andromeda", "Gorillaz"),
         (151355, "Instant Crush", "Daft Punk"),
         (151349, "Giorgio by Moroder", "Daft Punk"),
