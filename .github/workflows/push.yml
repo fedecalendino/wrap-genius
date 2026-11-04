@@ -3,6 +3,11 @@ name: Push to main branch
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+
+env:
+  ENV: test
+  LOG_LEVEL: ERROR
 
 jobs:
   test:
@@ -14,38 +19,26 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
         with:
           fetch-depth: 0
 
       - name: Setup Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v4
         with:
           python-version: ${{ matrix.python-version }}
 
       - name: Install Poetry
-        uses: abatilo/actions-poetry@v4.0.0
+        uses: abatilo/actions-poetry@v4
 
       - name: Setup environment
         run: poetry install
 
-      - name: Run tests with Coverage
+      - name: Run tests
         env:
           GENIUS_ACCESS_TOKEN: ${{ secrets.TOKEN_GENIUS }}
         run: |
-          poetry run coverage run --source genius -m unittest discover
-          poetry run coverage xml -o ./coverage.xml
-
-      - name: Fix coverage xml path
-        run: |
-          sed -i "s@${GITHUB_WORKSPACE}@/github/workspace/@g" ./coverage.xml
-
-      - name: SonarCloud scan
-        if: matrix.python-version == '3.10'
-        env:
-          GITHUB_TOKEN: ${{ secrets.TOKEN_GITHUB }}
-          SONAR_TOKEN: ${{ secrets.TOKEN_SONAR }}
-        uses: sonarsource/sonarcloud-github-action@master
+          poetry run python3 -m unittest discover -s tests
 
   validate:
     runs-on: ubuntu-latest
@@ -54,17 +47,17 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
         with:
           fetch-depth: 0
 
       - name: Setup Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          python-version: "3.14"
 
       - name: Install Poetry
-        uses: abatilo/actions-poetry@v2.2.0
+        uses: abatilo/actions-poetry@v4
 
       - name: Setup environment
         run: poetry install
